@@ -1,0 +1,34 @@
+html,body,#root{margin:0;height:100%}
+body{background:#fbf5e9}
+[hidden]{display:none!important}
+.wa-stage{position:relative;box-sizing:border-box;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background-size:cover;background-position:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wa-cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wa-title{display:block;margin:0;font-family:Aime,Georgia,serif;font-weight:300;font-size:clamp(34px,6vw,76px);line-height:1.05;letter-spacing:-.02em;color:#4d3533}
+.wa-sub{display:block;margin:16px 0 0;font-family:KMR Melange Grotesk,system-ui,sans-serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#4d3533a6}
+.wa-hint{display:block;margin:22px 0 0;font-family:KMR Melange Grotesk,system-ui,sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#4d35338c}
+.wa-bookwrap{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 2vw;box-sizing:border-box}
+.wa-book{position:relative;width:min(96vw,176vh,1560px);aspect-ratio:3 / 1;transform-style:preserve-3d;transform:perspective(2800px) rotateX(3.2deg);box-shadow:0 42px 80px -28px #56364a73,0 8px 22px -12px #56364a4d;background:#fbf5e9}
+.wa-half,.wa-flip{position:absolute;top:0;height:100%;width:50%;background-color:#fbf5e9;background-size:cover;background-position:center;background-repeat:no-repeat}
+.wa-half-left{left:0}
+.wa-half-right{left:50%}
+.wa-flip{top:0;transform-style:preserve-3d;will-change:transform}
+.wa-flip-fwd{left:50%;transform-origin:left center;animation:wa-turn-fwd linear forwards}
+.wa-flip-back{left:0;transform-origin:right center;animation:wa-turn-back linear forwards}
+@keyframes wa-turn-fwd{0%{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes wa-turn-back{0%{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.wa-face{position:absolute;top:0;right:0;bottom:0;left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#fbf5e9;background-size:cover;background-position:center;background-repeat:no-repeat}
+.wa-face-front{transform:rotateY(0)}
+.wa-face-back{transform:rotateY(180deg)}
+.wa-face-front:after,.wa-face-back:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
+.wa-face-front:after{background:linear-gradient(90deg,#2818224d,#28182200 26%)}
+.wa-face-back:after{background:linear-gradient(270deg,#2818224d,#28182200 26%)}
+.wa-book:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:64px;transform:translate(-50%);pointer-events:none;background:linear-gradient(90deg,#28182200,#28182224 44%,#28182224 56%,#28182200);opacity:1;transition:opacity .3s ease}
+.wa-turning:after{opacity:0}
+.wa-control{position:absolute;left:50%;bottom:26px;transform:translate(-50%);width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;color:#fff;background:#2d1e288c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;z-index:5;animation:wa-fade-in .18s ease-out}
+@keyframes wa-fade-in{0%{opacity:0}to{opacity:1}}
+.wa-rotate{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ffffffb8;color:#4d3533bf;font-family:KMR Melange Grotesk,system-ui,sans-serif;font-size:12.5px;line-height:1;white-space:nowrap;pointer-events:none;z-index:4}
+.wa-credit{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-family:KMR Melange Grotesk,system-ui,sans-serif;font-size:10.5px;color:#4d35336b;pointer-events:none}
+.wa-install{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:999px;background:rgba(45,30,40,.72);color:#fdf7ec;font-family:KMR Melange Grotesk,system-ui,-apple-system,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 24px -12px rgba(45,30,40,.7);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wa-install:active{transform:scale(.97)}
+@media (max-width: 900px){.wa-credit{font-size:9.5px;bottom:6px}.wa-rotate{font-size:11.5px;padding:7px 12px}.wa-control{bottom:20px}.wa-bookwrap{gap:14px}.wa-install{right:12px;bottom:12px;padding:10px 15px;font-size:12px}}
+@media (orientation: portrait) and (max-width: 900px){.wa-stage{padding-bottom:20vh}.wa-credit{bottom:4px}}
